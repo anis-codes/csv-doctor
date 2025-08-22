@@ -1,0 +1,42 @@
+# CSV Doctor — Cursor Project Rules
+
+## Stack / Context
+- Next.js 15 (App Router) + TypeScript + Tailwind v4 (CSS-first)
+- Packages: papaparse, libphonenumber-js, @supabase/supabase-js
+- Env vars: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_SITE_URL
+- Path alias: baseUrl=".", paths="@/*":"./*"
+
+## File Layout (do not move without asking)
+components/*                 
+lib/csv.ts                   
+lib/cleaners.ts              
+lib/supabase.ts              
+lib/limits.ts                
+app/login/page.tsx           
+app/tool/page.tsx            
+app/pricing/page.tsx         
+app/docs/page.tsx            
+
+## Coding Rules
+- Return **complete files with exact paths**; no ellipses.
+- Minimal deps; don’t add libraries or move dirs without explicit approval.
+- Handle CSV edge cases; never throw on malformed rows—gracefully keep original.
+- Use alias imports: `@/lib/...`, `@/components/...`.
+- Respect Supabase RLS: use **anon** key only in the browser; never `service_role`.
+
+## Acceptance Criteria
+- /login works and gates /tool (session required).
+- /tool: upload CSV → preview (≤200 rows) → apply cleaners → download `{original}.clean.csv`.
+- Changed rows are highlighted in preview.
+- Free plan: 3 downloads/day; Pro: unlimited.
+- `npm run dev` compiles with no TS errors.
+
+## When generating code
+- Explain assumptions briefly at the top.
+- Include env variables and import paths used.
+- If touching multiple files, group output by file path and include full content.
+
+## What NOT to do
+- Don’t change env names or DB schema.
+- Don’t introduce state managers/UI kits.
+- Don’t create Stripe routes yet (that’s a later step).
